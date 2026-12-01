@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name">IO Sandbox</string>
+    <string name="brand_company">IO TechTronix</string>
+    <string name="brand_tagline">Internal Software Development &amp; Infrastructure Testing Utility</string>
+    <string name="brand_division">IO TECHTRONIX // INFRASTRUCTURE LAB</string>
+
+    <!-- Navigation -->
+    <string name="nav_ai_lab">AI Lab</string>
+    <string name="nav_cloud_pad">Cloud Pad</string>
+    <string name="nav_diagnostics">Diagnostics</string>
+
+    <!-- Auth -->
+    <string name="auth_headline">IO SANDBOX</string>
+    <string name="auth_subtitle">Authenticate with Google to access Firebase AI Logic, Cloud Firestore storage, and live system telemetry.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Authenticating session…</string>
+    <string name="auth_sign_out">Sign Out</string>
+    <string name="auth_account_title">Active Operator Session</string>
+    <string name="auth_uid_label">UID</string>
+    <string name="auth_email_label">EMAIL</string>
+    <string name="auth_provider_label">PROVIDER</string>
+    <string name="auth_close">Close</string>
+
+    <!-- AI Chat -->
+    <string name="chat_title">Firebase AI Logic</string>
+    <string name="chat_input_placeholder">Enter prompt for Gemini…</string>
+    <string name="chat_send">Send prompt</string>
+    <string name="chat_reset">Reset session</string>
+    <string name="chat_empty_title">AI Inference Sandbox Ready</string>
+    <string name="chat_empty_subtitle">Preferred model: Gemini 3.5 Flash Lite via Firebase AI Logic &amp; App Check attestation.</string>
+    <string name="chat_streaming_status">Streaming response…</string>
+
+    <!-- Cloud Pad (Firestore Notepad) -->
+    <string name="notes_title">Cloud Firestore Pad</string>
+    <string name="notes_new_note">New Note</string>
+    <string name="notes_edit_note">Edit Note</string>
+    <string name="notes_search_placeholder">Filter notes by title, content, or tag…</string>
+    <string name="notes_empty_title">No Cloud Notes Yet</string>
+    <string name="notes_empty_subtitle">Create a note to test real-time Firestore writes, server timestamps, and user-scoped rules.</string>
+    <string name="notes_title_label">Note Title</string>
+    <string name="notes_content_label">Payload / Notes</string>
+    <string name="notes_save">Save to Cloud</string>
+    <string name="notes_cancel">Cancel</string>
+    <string name="notes_delete">Delete</string>
+    <string name="notes_pin">Pin note</string>
+    <string name="notes_unpin">Unpin note</string>
+
+    <!-- Diagnostics -->
+    <string name="diag_title">System &amp; Firebase Telemetry</string>
+    <string name="diag_refresh">Refresh telemetry</string>
+    <string name="diag_section_app">Application Build</string>
+    <string name="diag_section_device">Android &amp; Hardware</string>
+    <string name="diag_section_network">Network Connectivity</string>
+    <string name="diag_section_firebase">Firebase Infrastructure</string>
+    <string name="diag_section_probes">Live Infrastructure Probes</string>
+    <string name="diag_probe_app_check">Test App Check</string>
+    <string name="diag_probe_firestore">Test Firestore</string>
+    <string name="diag_probe_ai">Test AI Logic</string>
+    <string name="diag_run_all_probes">Run All Probes</string>
+</resources>

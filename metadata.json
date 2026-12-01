@@ -1,0 +1,6 @@
+{
+  "name": "IO Sandbox",
+  "description": "Internal software development and infrastructure testing utility by IO TechTronix featuring Firebase Auth, Firestore notepad, AI Logic chat, and system diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

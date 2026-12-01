@@ -1,0 +1,83 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened global primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Standalone validation blueprint for SandboxNote
+    function isValidSandboxNote(data, userId) {
+      return data.keys().hasAll(['userId', 'title', 'content', 'tag', 'pinned', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['userId', 'title', 'content', 'tag', 'pinned', 'createdAt', 'updatedAt']) &&
+             data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.userId == userId &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 120 &&
+             data.content is string &&
+             data.content.size() <= 10000 &&
+             data.tag is string &&
+             data.tag in ['DEV', 'INFRA', 'BUG', 'TEST'] &&
+             data.pinned is bool &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    // Named update actions
+    function isEditNoteAction() {
+      return incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'tag', 'pinned', 'updatedAt']);
+    }
+
+    function isTogglePinAction() {
+      return incoming().diff(existing()).affectedKeys().hasOnly(['pinned', 'updatedAt']);
+    }
+
+    // User-scoped developer notepad subcollection
+    match /users/{userId}/notes/{noteId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(noteId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(noteId) &&
+                       isValidSandboxNote(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(noteId) &&
+                       isValidSandboxNote(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (isEditNoteAction() || isTogglePinAction());
+
+      allow delete: if isOwner(userId) && isValidId(noteId);
+    }
+  }
+}
